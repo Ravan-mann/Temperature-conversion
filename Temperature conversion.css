@@ -1,0 +1,100 @@
+body {
+    background: lab(0% 0 0 / 0.85);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+h1 {
+    color: hwb(0 0% 0%);
+    font-size: 3em;
+}
+
+form {
+    background: hwb(0 100% 0% / 0.919);
+    border-radius: 10px;
+    max-width: 60vh;
+    height: 50vh;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+    position: relative;
+    margin: 0; /* Remove auto margin */
+}
+
+form:hover::after {
+    --angle: 0deg;
+    content: '';
+    height: 100%; /* set a fixed height */
+    width: 100%;  /* set desired width */
+    border-radius: 10px;
+    position: absolute;
+    bottom: 10px; /* adjust as needed */
+    left: 50%;
+    transform: translate(-50%, 5%);
+    left: 50%;
+    background: conic-gradient(from var(--angle), hwb(0 2% 7%), hwb(231 1% 4%), hwb(55 0% 0%), hwb(251 0% 0%), hwb(0 0% 0%));
+    z-index: -1;
+    padding: 2%; /* remove padding */
+    animation: 3s sin linear infinite;
+    filter: blur(1rem);
+}
+
+@keyframes sin {
+    to {
+        --angle: 360deg;
+    }
+
+    from {
+        --angle: 0deg;
+    }
+}
+
+@property --angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+#temperature {
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    font-size: 1.2em;
+    border: 1px solid hwb(0 2% 97% / 0.5);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    background: hwb(0 1% 33%);
+    color: hwb(0 99% 0%);
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.2em;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background: hwb(0 0% 0% / 0.8);
+}
+
+input[type="radio"]+label {
+    color: hwb(0 1% 4%);
+}
+
+label {
+    color: hwb(231 1% 4%);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 1.5em;
+    color: hwb(0 0% 100%);
+    text-align: center;
+}
